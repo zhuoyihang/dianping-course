@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丰火传媒2026年5月月考 - 大众点评运营随堂考试</title>
+<style>
+  :root {
+    --primary: #1a1a2e;
+    --accent: #c9a96e;
+    --accent-light: #f5ecd7;
+    --bg: #fafaf7;
+    --card-bg: #ffffff;
+    --text: #2c2c2c;
+    --text-light: #666;
+    --border: #e8e4dc;
+    --danger: #d94a4a;
+    --success: #3a8c5c;
+    --blue: #3b6fb6;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8;
+  }
+
+  .exam-wrapper { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+  /* Header */
+  .exam-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%);
+    color: #fff; text-align: center; padding: 50px 40px; border-radius: 12px;
+    position: relative; overflow: hidden; margin-bottom: 30px;
+  }
+  .exam-header::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(ellipse at center, rgba(201,169,110,0.08) 0%, transparent 60%);
+  }
+  .exam-header .badge {
+    display: inline-block; padding: 3px 14px;
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 20px;
+    font-size: 11px; letter-spacing: 3px; margin-bottom: 16px; position: relative;
+  }
+  .exam-header h1 { font-size: 28px; font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; position: relative; }
+  .exam-header .info { font-size: 13px; opacity: 0.6; position: relative; }
+
+  /* Info bar */
+  .exam-info {
+    background: var(--card-bg); border-radius: 10px; padding: 20px 24px;
+    display: flex; gap: 24px; flex-wrap: wrap; box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    margin-bottom: 24px; font-size: 13px;
+  }
+  .exam-info .info-item { display: flex; align-items: center; gap: 6px; }
+  .exam-info .info-item strong { color: var(--primary); }
+  .exam-info .info-item .val { color: var(--text-light); }
+
+  /* Score bar */
+  .score-board {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 30px;
+  }
+  .score-item {
+    background: var(--card-bg); border-radius: 8px; padding: 16px; text-align: center;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.03);
+  }
+  .score-item .s-type { font-size: 11px; color: var(--text-light); margin-bottom: 4px; }
+  .score-item .s-count { font-size: 13px; color: var(--text-light); }
+  .score-item .s-points { font-size: 22px; font-weight: 700; color: var(--accent); }
+
+  /* Section */
+  .exam-section {
+    background: var(--card-bg); border-radius: 10px; margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04); overflow: hidden;
+  }
+  .exam-section .sec-header {
+    background: var(--primary); color: #fff; padding: 14px 24px;
+    font-size: 15px; font-weight: 600; display: flex; justify-content: space-between;
+  }
+  .exam-section .sec-body { padding: 24px; }
+
+  /* Questions */
+  .question { margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px dashed var(--border); }
+  .question:last-child { border-bottom: none; margin-bottom: 0; }
+  .question .q-num {
+    display: inline-block; background: var(--accent); color: #fff;
+    padding: 2px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-bottom: 8px;
+  }
+  .question .q-type {
+    display: inline-block; font-size: 11px; color: var(--text-light); margin-left: 6px;
+  }
+  .question .q-stem { font-size: 14px; margin: 8px 0 12px; font-weight: 500; }
+  .question .q-options { list-style: none; padding: 0; }
+  .question .q-options li {
+    padding: 8px 14px; margin: 4px 0; border-radius: 6px; font-size: 13px;
+    background: var(--bg); border: 1px solid var(--border); cursor: pointer; transition: background 0.15s;
+  }
+  .question .q-options li:hover { background: var(--accent-light); }
+  .question .q-options li.selected { background: var(--accent-light); border-color: var(--accent); font-weight: 600; }
+  .question .q-options li.correct { background: #d4efe0; border-color: var(--success); }
+  .question .q-options li.wrong { background: #ffe8ec; border-color: var(--danger); }
+
+  /* True/False */
+  .tf-options { display: flex; gap: 12px; margin: 8px 0; }
+  .tf-options button {
+    flex: 1; padding: 10px; border-radius: 8px; border: 2px solid var(--border);
+    background: var(--bg); font-size: 14px; cursor: pointer; font-family: inherit;
+    transition: all 0.15s; max-width: 100px;
+  }
+  .tf-options button:hover { border-color: var(--accent); }
+  .tf-options button.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .tf-options button.correct { background: var(--success); color: #fff; border-color: var(--success); }
+  .tf-options button.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+  /* Short answer */
+  .short-answer { margin: 8px 0; }
+  .short-answer textarea {
+    width: 100%; min-height: 80px; border: 1px solid var(--border); border-radius: 6px;
+    padding: 12px; font-size: 13px; font-family: inherit; resize: vertical;
+    background: var(--bg);
+  }
+  .short-answer textarea:focus { outline: none; border-color: var(--accent); }
+  .short-answer .ref-answer {
+    display: none; margin-top: 8px; padding: 12px; background: #e6f7ed; border-radius: 6px;
+    font-size: 12px; line-height: 1.8;
+  }
+  .short-answer .ref-answer.show { display: block; }
+  .short-answer .ref-answer .label { font-weight: 700; color: var(--success); margin-bottom: 4px; }
+
+  /* Actions */
+  .exam-actions {
+    display: flex; gap: 12px; justify-content: center; margin: 30px 0 50px;
+    flex-wrap: wrap;
+  }
+  .exam-actions button {
+    padding: 12px 32px; border-radius: 8px; border: none; font-size: 14px;
+    font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.2s;
+  }
+  .btn-submit { background: var(--accent); color: #fff; }
+  .btn-submit:hover { background: #b8945e; }
+  .btn-reset { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+  .btn-reset:hover { background: #eee; }
+  .btn-reveal { background: var(--blue); color: #fff; }
+  .btn-reveal:hover { background: #2d5fa6; }
+
+  /* Result */
+  .exam-result {
+    display: none; background: var(--card-bg); border-radius: 10px; padding: 30px;
+    text-align: center; margin-bottom: 30px; box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .exam-result.show { display: block; }
+  .exam-result .score-big { font-size: 56px; font-weight: 700; color: var(--accent); }
+  .exam-result .score-label { font-size: 14px; color: var(--text-light); margin: 8px 0 16px; }
+  .exam-result .grade { font-size: 20px; font-weight: 700; }
+  .exam-result .grade-a { color: var(--success); }
+  .exam-result .grade-b { color: var(--blue); }
+  .exam-result .grade-c { color: var(--warning); }
+  .exam-result .grade-d { color: var(--danger); }
+
+  /* Print */
+  @media print {
+    body { background: #fff; }
+    .exam-wrapper { max-width: 100%; }
+    .exam-section { box-shadow: none; break-inside: avoid; }
+    .exam-actions { display: none; }
+    textarea { border: 1px dashed #ccc; }
+    .tf-options button, .q-options li { border: 1px solid #ccc; }
+  }
+
+  @media (max-width: 768px) {
+    .score-board { grid-template-columns: repeat(2, 1fr); }
+    .exam-header { padding: 30px 20px; }
+    .exam-header h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="exam-wrapper">
+
+<!-- HEADER -->
+<div class="exam-header">
+  <div class="badge">MONTHLY EXAM · MAY 2026</div>
+  <h1>丰火传媒 · 大众点评运营<br>随堂考试卷</h1>
+  <div class="info">2026年5月月考 | 闭卷 | 满分100分 | 时间60分钟</div>
+</div>
+
+<!-- INFO -->
+<div class="exam-info">
+  <div class="info-item"><strong>考试范围：</strong><span class="val">大众点评运营系列课（全三模块）</span></div>
+  <div class="info-item"><strong>考试对象：</strong><span class="val">丰火传媒运营团队 + 品牌方对接人</span></div>
+  <div class="info-item"><strong>及格线：</strong><span class="val">70分</span></div>
+  <div class="info-item"><strong>出题人：</strong><span class="val">丰火传媒运营部</span></div>
+</div>
+
+<!-- SCORE BREAKDOWN -->
+<div class="score-board">
+  <div class="score-item">
+    <div class="s-type">单选题</div>
+    <div class="s-count">10题 × 3分</div>
+    <div class="s-points">30分</div>
+  </div>
+  <div class="score-item">
+    <div class="s-type">判断题</div>
+    <div class="s-count">10题 × 2分</div>
+    <div class="s-points">20分</div>
+  </div>
+  <div class="score-item">
+    <div class="s-type">多选题</div>
+    <div class="s-count">6题 × 5分</div>
+    <div class="s-points">30分</div>
+  </div>
+  <div class="score-item">
+    <div class="s-type">简答题</div>
+    <div class="s-count">2题 × 10分</div>
+    <div class="s-points">20分</div>
+  </div>
+</div>
+
+<!-- ==================== PART 1: SINGLE CHOICE ==================== -->
+<div class="exam-section">
+  <div class="sec-header"><span>一、单选题</span><span>每题3分，共30分</span></div>
+  <div class="sec-body">
+
+    <div class="question" data-type="single" data-answer="B" data-points="3">
+      <span class="q-num">1</span><span class="q-type">单选题</span>
+      <div class="q-stem">大众点评门店星级是基于多长时间内的评价数据动态计算的？</div>
+      <ul class="q-options">
+        <li data-val="A">A. 近90天</li>
+        <li data-val="B">B. 近180天</li>
+        <li data-val="C">C. 近365天</li>
+        <li data-val="D">D. 全部历史评价</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="single" data-answer="C" data-points="3">
+      <span class="q-num">2</span><span class="q-type">单选题</span>
+      <div class="q-stem">"初心计划"是大众点评推出的什么机制？</div>
+      <ul class="q-options">
+        <li data-val="A">A. 新店流量扶持计划</li>
+        <li data-val="B">B. 商家优惠券发放计划</li>
+        <li data-val="C">C. 反评价内卷机制，遏制评价造假</li>
+        <li data-val="D">D. 达人探店补贴计划</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="single" data-answer="B" data-points="3">
+      <span class="q-num">3</span><span class="q-type">单选题</span>
+      <div class="q-stem">以下哪项是免费菜活动设计中绝对禁止的行为？</div>
+      <ul class="q-options">
+        <li data-val="A">A. 设置打卡引导桌卡</li>
+        <li data-val="B">B. 告诉顾客"打卡+好评就送菜"</li>
+        <li data-val="C">C. 对高LV用户提供差异化福利</li>
+        <li data-val="D">D. 打卡后赠送免费饮品</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="single" data-answer="A" data-points="3">
+      <span class="q-num">4</span><span class="q-type">单选题</span>
+      <div class="q-stem">免费菜的核销率通常是多少？</div>
+      <ul class="q-options">
+        <li data-val="A">A. 20%-30%</li>
+        <li data-val="B">B. 50%-60%</li>
+        <li data-val="C">C. 80%-90%</li>
+        <li data-val="D">D. 接近100%</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="single" data-answer="D" data-points="3">
+      <span class="q-num">5</span><span class="q-type">单选题</span>
+      <div class="q-stem">以下哪种评价行为最容易被大众点评算法判定为异常并折叠？</div>
+      <ul class="q-options">
+        <li data-val="A">A. 不同时间、不同用户写的个性化评价</li>
+        <li data-val="B">B. 高LV用户写的多图长文评价</li>
+        <li data-val="C">C. 用户离店后2天写的评价</li>
+        <li data-val="D">D. 同一WiFi下多人同日集中评价且内容相似</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="single" data-answer="C" data-points="3">
+      <span class="q-num">6</span><span class="q-type">单选题</span>
+      <div class="q-stem">在新店首月运营计划中，第1周最核心的任务是什么？</div>
+      <ul class="q-options">
+        <li data-val="A">A. 立刻开启推广通投放</li>
+        <li data-val="B">B. 组织达人探店</li>
+        <li data-val="C">C. 完成POI页面完善和团购套餐搭建</li>
+        <li data-val="D">D. 开始收集用户评价</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="single" data-answer="B" data-points="3">
+      <span class="q-num">7</span><span class="q-type">单选题</span>
+      <div class="q-stem">热门榜的核心计算指标不包括以下哪项？</div>
+      <ul class="q-options">
+        <li data-val="A">A. 浏览量</li>
+        <li data-val="B">B. 差评回复率</li>
+        <li data-val="C">C. 收藏量</li>
+        <li data-val="D">D. 团购销量</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="single" data-answer="C" data-points="3">
+      <span class="q-num">8</span><span class="q-type">单选题</span>
+      <div class="q-stem">到店顾客中，核心用户（高频到店、高LV）占比约为多少？</div>
+      <ul class="q-options">
+        <li data-val="A">A. 约5%</li>
+        <li data-val="B">B. 约10%</li>
+        <li data-val="C">C. 约20%</li>
+        <li data-val="D">D. 约50%</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="single" data-answer="D" data-points="3">
+      <span class="q-num">9</span><span class="q-type">单选题</span>
+      <div class="q-stem">差评回复最关键的黄金时间窗口是？</div>
+      <ul class="q-options">
+        <li data-val="A">A. 1小时内</li>
+        <li data-val="B">B. 4小时内</li>
+        <li data-val="C">C. 12小时内</li>
+        <li data-val="D">D. 24小时内</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="single" data-answer="C" data-points="3">
+      <span class="q-num">10</span><span class="q-type">单选题</span>
+      <div class="q-stem">以下关于大众点评"热门榜"的说法，哪项是正确的？</div>
+      <ul class="q-options">
+        <li data-val="A">A. 热门榜只看评价数量，与打卡无关</li>
+        <li data-val="B">B. 热门榜排名每月更新一次</li>
+        <li data-val="C">C. 热门榜 = 近7天浏览量+收藏量+团购销量+打卡数综合加权</li>
+        <li data-val="D">D. 只要团购卖得好就一定能上热门榜</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== PART 2: TRUE/FALSE ==================== -->
+<div class="exam-section">
+  <div class="sec-header"><span>二、判断题</span><span>每题2分，共20分（正确✓ 错误✗）</span></div>
+  <div class="sec-body">
+
+    <div class="question" data-type="tf" data-answer="false" data-points="2">
+      <span class="q-num">11</span>
+      <div class="q-stem">大众点评的星级评定是简单的评价分数平均值计算。</div>
+      <div class="tf-options">
+        <button data-val="true" onclick="selectTF(this)">✓ 正确</button>
+        <button data-val="false" onclick="selectTF(this)">✗ 错误</button>
+      </div>
+    </div>
+
+    <div class="question" data-type="tf" data-answer="false" data-points="2">
+      <span class="q-num">12</span>
+      <div class="q-stem">免费菜活动设计为按打卡次数叠加：第1次送饮品、第3次送硬菜、第5次送套餐升级。</div>
+      <div class="tf-options">
+        <button data-val="true" onclick="selectTF(this)">✓ 正确</button>
+        <button data-val="false" onclick="selectTF(this)">✗ 错误</button>
+      </div>
+    </div>
+
+    <div class="question" data-type="tf" data-answer="true" data-points="2">
+      <span class="q-num">13</span>
+      <div class="q-stem">一条4星但写了200字走心评价的用户，比5条5星"好吃！"的评价对门店星级更有价值。</div>
+      <div class="tf-options">
+        <button data-val="true" onclick="selectTF(this)">✓ 正确</button>
+        <button data-val="false" onclick="selectTF(this)">✗ 错误</button>
+      </div>
+    </div>
+
+    <div class="question" data-type="tf" data-answer="false" data-points="2">
+      <span class="q-num">14</span>
+      <div class="q-stem">新店上线后应立即开启推广通投放，以获得最大曝光量。</div>
+      <div class="tf-options">
+        <button data-val="true" onclick="selectTF(this)">✓ 正确</button>
+        <button data-val="false" onclick="selectTF(this)">✗ 错误</button>
+      </div>
+    </div>
+
+    <div class="question" data-type="tf" data-answer="true" data-points="2">
+      <span class="q-num">15</span>
+      <div class="q-stem">收藏门店的行为成本极低，但收藏量直接影响热门榜排名，是经常被忽略的低成本提升手段。</div>
+      <div class="tf-options">
+        <button data-val="true" onclick="selectTF(this)">✓ 正确</button>
+        <button data-val="false" onclick="selectTF(this)">✗ 错误</button>
+      </div>
+    </div>
+
+    <div class="question" data-type="tf" data-answer="false" data-points="2">
+      <span class="q-num">16</span>
+      <div class="q-stem">100%好评率的门店在平台搜索排序中会获得最高权重。</div>
+      <div class="tf-options">
+        <button data-val="true" onclick="selectTF(this)">✓ 正确</button>
+        <button data-val="false" onclick="selectTF(this)">✗ 错误</button>
+      </div>
+    </div>
+
+    <div class="question" data-type="tf" data-answer="false" data-points="2">
+      <span class="q-num">17</span>
+      <div class="q-stem">店内WiFi环境下引导顾客集体打卡和写评价是合规的运营手段。</div>
+      <div class="tf-options">
+        <button data-val="true" onclick="selectTF(this)">✓ 正确</button>
+        <button data-val="false" onclick="selectTF(this)">✗ 错误</button>
+      </div>
+    </div>
+
+    <div class="question" data-type="tf" data-answer="true" data-points="2">
+      <span class="q-num">18</span>
+      <div class="q-stem">免费菜的核心价值不在于让人专程为菜而来，而在于降低到店决策门槛。</div>
+      <div class="tf-options">
+        <button data-val="true" onclick="selectTF(this)">✓ 正确</button>
+        <button data-val="false" onclick="selectTF(this)">✗ 错误</button>
+      </div>
+    </div>
+
+    <div class="question" data-type="tf" data-answer="false" data-points="2">
+      <span class="q-num">19</span>
+      <div class="q-stem">差评可以被商家自行删除，只要联系大众点评客服即可。</div>
+      <div class="tf-options">
+        <button data-val="true" onclick="selectTF(this)">✓ 正确</button>
+        <button data-val="false" onclick="selectTF(this)">✗ 错误</button>
+      </div>
+    </div>
+
+    <div class="question" data-type="tf" data-answer="true" data-points="2">
+      <span class="q-num">20</span>
+      <div class="q-stem">大众点评的收藏+打卡功能是平台免费功能，商家无需额外付费即可使用分等级阶梯收藏打卡送礼。</div>
+      <div class="tf-options">
+        <button data-val="true" onclick="selectTF(this)">✓ 正确</button>
+        <button data-val="false" onclick="selectTF(this)">✗ 错误</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== PART 3: MULTIPLE CHOICE ==================== -->
+<div class="exam-section">
+  <div class="sec-header"><span>三、多选题</span><span>每题5分，共30分（多选、少选均不得分）</span></div>
+  <div class="sec-body">
+
+    <div class="question" data-type="multi" data-answer="ABC" data-points="5">
+      <span class="q-num">21</span><span class="q-type">多选题</span>
+      <div class="q-stem">以下哪些属于低质量评价的特征？（多选）</div>
+      <ul class="q-options">
+        <li data-val="A">A. 多张图片拍摄角度高度雷同</li>
+        <li data-val="B">B. 图片分类单一（全是环境照无菜品）</li>
+        <li data-val="C">C. 内容重复凑字数（"好吃好吃好吃"）</li>
+        <li data-val="D">D. 评价中有具体菜品名称和口味描述</li>
+        <li data-val="E">E. 图片清晰、构图有美感</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="multi" data-answer="ABCD" data-points="5">
+      <span class="q-num">22</span><span class="q-type">多选题</span>
+      <div class="q-stem">评价健康度考量哪些维度？（多选）</div>
+      <ul class="q-options">
+        <li data-val="A">A. 评价来源多样性（不同用户、不同设备）</li>
+        <li data-val="B">B. 评价内容差异性（非雷同文案）</li>
+        <li data-val="C">C. 时间分布合理性（均匀而非集中）</li>
+        <li data-val="D">D. 评价者LV等级分布合理性</li>
+        <li data-val="E">E. 评价字数是否达到500字以上</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="multi" data-answer="ACD" data-points="5">
+      <span class="q-num">23</span><span class="q-type">多选题</span>
+      <div class="q-stem">免费菜活动的"三不原则"包括哪些？（多选）</div>
+      <ul class="q-options">
+        <li data-val="A">A. 不挂钩：免费菜与评价不做任何关联</li>
+        <li data-val="B">B. 不设限：任何顾客都可以无限次领取</li>
+        <li data-val="C">C. 不要求：不对用户内容做任何要求</li>
+        <li data-val="D">D. 不催促：赠送后不再追问评价进展</li>
+        <li data-val="E">E. 不打折：免费菜不能与其他优惠叠加</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="multi" data-answer="ABCE" data-points="5">
+      <span class="q-num">24</span><span class="q-type">多选题</span>
+      <div class="q-stem">新店首月第1周必须完成的基建项目有哪些？（多选）</div>
+      <ul class="q-options">
+        <li data-val="A">A. POI信息核实（地址/电话/营业时间）</li>
+        <li data-val="B">B. 视觉素材上传（门头照/环境照/菜品照 ≥15张）</li>
+        <li data-val="C">C. 团购套餐搭建（2-3档梯级套餐）</li>
+        <li data-val="D">D. 达人探店安排</li>
+        <li data-val="E">E. 招牌菜设置（5-8道核心菜品）</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="multi" data-answer="ABCD" data-points="5">
+      <span class="q-num">25</span><span class="q-type">多选题</span>
+      <div class="q-stem">以下哪些是差评的正确应对方式？（多选）</div>
+      <ul class="q-options">
+        <li data-val="A">A. 24小时内公开回复</li>
+        <li data-val="B">B. 先共情再解释，不推卸责任</li>
+        <li data-val="C">C. 提出具体解决方案</li>
+        <li data-val="D">D. 公开回复展示商家的态度和诚意</li>
+        <li data-val="E">E. 反驳用户的每一个不满点</li>
+      </ul>
+    </div>
+
+    <div class="question" data-type="multi" data-answer="ABE" data-points="5">
+      <span class="q-num">26</span><span class="q-type">多选题</span>
+      <div class="q-stem">免费菜选品的四大原则包括？（多选）</div>
+      <ul class="q-options">
+        <li data-val="A">A. 高感知低成本（精致呈现但食材成本可控）</li>
+        <li data-val="B">B. 出片率高（适合拍照传播）</li>
+        <li data-val="C">C. 必须是门店利润最高的核心菜品</li>
+        <li data-val="D">D. 需要现点现做以体现品质</li>
+        <li data-val="E">E. 可批量预制（3分钟内快速出餐）</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== PART 4: SHORT ANSWER ==================== -->
+<div class="exam-section">
+  <div class="sec-header"><span>四、简答题</span><span>每题10分，共20分</span></div>
+  <div class="sec-body">
+
+    <div class="question" data-type="short" data-points="10">
+      <span class="q-num">27</span><span class="q-type">简答题（10分）</span>
+      <div class="q-stem">
+        请简述"收藏+打卡组合拳 × 分LV等级免费菜"的完整运营逻辑，并以文武赋·川菜为例说明其在CBD场景下的应用要点。
+      </div>
+      <div class="short-answer">
+        <textarea placeholder="请在此作答..."></textarea>
+        <div class="ref-answer">
+          <div class="label">参考答案要点：</div>
+          ① 核心逻辑：打卡为前提（免费菜本来就要打卡），收藏是顺手行为（打开点评页面多说一句话），两个动作同时完成，双指标驱动热门榜。<br>
+          ② LV分阶固定福利：V1-V5送饮品，V6-V8送果盘，不按打卡次数叠加，同一用户不可重复领取。<br>
+          ③ 核销率约20-30%，无人专程为一道免费菜来店，但能降低到店决策门槛。<br>
+          ④ 文武赋案例：交子大道CBD写字楼场景→可打包的外婆菜盖饭+泡菜（口口香米饭）满足白领午餐刚需→收藏打卡领取→附赠分LV饮品/果盘→体验＞期待→自然好评提升。<br>
+          ⑤ 全程不要求写评价，不做任何内容引导，遵循三不原则。
+        </div>
+      </div>
+    </div>
+
+    <div class="question" data-type="short" data-points="10">
+      <span class="q-num">28</span><span class="q-type">简答题（10分）</span>
+      <div class="q-stem">
+        为什么说"先打基础再做推广"是新店运营的铁律？请结合新店首月四周计划说明，并列举跳过基础直接推广的三个具体风险。
+      </div>
+      <div class="short-answer">
+        <textarea placeholder="请在此作答..."></textarea>
+        <div class="ref-answer">
+          <div class="label">参考答案要点：</div>
+          ① Week1-2基础建设（POI完善、团购搭建、员工培训、物料制作）→ Week3首轮推广（达人探店、推广通、团购活动上线）→ Week4复盘迭代。<br>
+          ② 三个风险：<br>&nbsp;&nbsp;a. 页面不完善=流量浪费：推广引入的用户看到信息不全的门店，跳出率高、转化率低。<br>&nbsp;&nbsp;b. 团购未准备好=无法承接：推广吸引的流量找不到购买选项，等于为竞对引流。<br>&nbsp;&nbsp;c. 员工无培训=口碑风险：突然涌入的客流如果服务跟不上，差评直接拉低新店起步星级，且新店保护期内差评影响被放大。
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ACTIONS -->
+<div class="exam-actions">
+  <button class="btn-submit" onclick="submitExam()">提交答卷</button>
+  <button class="btn-reveal" onclick="revealAll()">查看全部参考答案</button>
+  <button class="btn-reset" onclick="resetExam()">重新作答</button>
+</div>
+
+<!-- RESULT -->
+<div class="exam-result" id="exam-result">
+  <div class="score-big" id="score-big">0</div>
+  <div class="score-label">总分（满分100分）</div>
+  <div class="grade" id="grade"></div>
+  <div style="margin-top:8px; font-size:13px; color:var(--text-light);" id="detail"></div>
+</div>
+
+</div>
+
+<script>
+// Select single/multi
+document.querySelectorAll('.q-options li').forEach(li => {
+  li.addEventListener('click', function() {
+    const q = this.closest('.question');
+    const type = q.dataset.type;
+    if (type === 'single') {
+      q.querySelectorAll('li').forEach(l => l.classList.remove('selected'));
+      this.classList.add('selected');
+    } else if (type === 'multi') {
+      this.classList.toggle('selected');
+    }
+  });
+});
+
+// Select TF
+function selectTF(btn) {
+  const q = btn.closest('.question');
+  q.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+// Submit and grade
+function submitExam() {
+  let totalScore = 0;
+  let totalPoints = 0;
+  let correct = 0;
+  let total = 0;
+
+  document.querySelectorAll('.question').forEach(q => {
+    const type = q.dataset.type;
+    const answer = q.dataset.answer;
+    const points = parseInt(q.dataset.points);
+    totalPoints += points;
+    total++;
+
+    if (type === 'single') {
+      const selected = q.querySelector('li.selected');
+      if (selected && selected.dataset.val === answer) {
+        totalScore += points; correct++;
+        selected.classList.add('correct');
+      } else if (selected) {
+        selected.classList.add('wrong');
+        // Highlight correct
+        q.querySelector(`li[data-val="${answer}"]`)?.classList.add('correct');
+      }
+    } else if (type === 'tf') {
+      const selected = q.querySelector('button.selected');
+      const selVal = selected ? selected.dataset.val : null;
+      const ansStr = String(answer);
+      if (selVal === ansStr) {
+        totalScore += points; correct++;
+        if (selected) selected.classList.add('correct');
+      } else if (selected) {
+        selected.classList.add('wrong');
+        // Highlight correct
+        q.querySelector(`button[data-val="${ansStr}"]`)?.classList.add('correct');
+      }
+    } else if (type === 'multi') {
+      const selected = Array.from(q.querySelectorAll('li.selected')).map(l => l.dataset.val).sort().join('');
+      if (selected === answer) {
+        totalScore += points; correct++;
+        q.querySelectorAll('li.selected').forEach(l => l.classList.add('correct'));
+      } else {
+        q.querySelectorAll('li.selected').forEach(l => l.classList.add('wrong'));
+        // Show correct answers
+        answer.split('').forEach(a => {
+          q.querySelector(`li[data-val="${a}"]`)?.classList.add('correct');
+        });
+      }
+    } else if (type === 'short') {
+      // Short answer: auto-award half points for any text
+      const textarea = q.querySelector('textarea');
+      if (textarea && textarea.value.trim().length > 10) {
+        totalScore += Math.round(points * 0.6);
+      }
+      // Show ref answer
+      const ref = q.querySelector('.ref-answer');
+      if (ref) ref.classList.add('show');
+    }
+  });
+
+  // Show result
+  const result = document.getElementById('exam-result');
+  result.classList.add('show');
+  document.getElementById('score-big').textContent = totalScore;
+  document.getElementById('detail').textContent = `客观题正确 ${correct}/${total-2} 题（简答题已按作答内容给予部分分数）`;
+
+  const gradeEl = document.getElementById('grade');
+  if (totalScore >= 90) {
+    gradeEl.textContent = '🏆 优秀 (A)';
+    gradeEl.className = 'grade grade-a';
+  } else if (totalScore >= 70) {
+    gradeEl.textContent = '✅ 良好 (B)';
+    gradeEl.className = 'grade grade-b';
+  } else if (totalScore >= 60) {
+    gradeEl.textContent = '⚠ 及格 (C)';
+    gradeEl.className = 'grade grade-c';
+  } else {
+    gradeEl.textContent = '❌ 不及格 (D) — 请重新学习系列课内容';
+    gradeEl.className = 'grade grade-d';
+  }
+
+  result.scrollIntoView({ behavior: 'smooth' });
+}
+
+function revealAll() {
+  document.querySelectorAll('.question').forEach(q => {
+    const type = q.dataset.type;
+    const answer = q.dataset.answer;
+
+    if (type === 'single') {
+      q.querySelectorAll('li').forEach(l => {
+        if (l.dataset.val === answer) l.classList.add('correct');
+      });
+    } else if (type === 'tf') {
+      const ansStr = String(answer);
+      q.querySelectorAll('button').forEach(b => {
+        if (b.dataset.val === ansStr) b.classList.add('correct');
+      });
+    } else if (type === 'multi') {
+      answer.split('').forEach(a => {
+        q.querySelector(`li[data-val="${a}"]`)?.classList.add('correct');
+      });
+    } else if (type === 'short') {
+      const ref = q.querySelector('.ref-answer');
+      if (ref) ref.classList.add('show');
+    }
+  });
+  document.getElementById('exam-result').classList.remove('show');
+}
+
+function resetExam() {
+  document.querySelectorAll('.question li.selected, .question button.selected').forEach(el => el.classList.remove('selected'));
+  document.querySelectorAll('.question li.correct, .question li.wrong').forEach(el => el.classList.remove('correct', 'wrong'));
+  document.querySelectorAll('.question button.correct, .question button.wrong').forEach(el => el.classList.remove('correct', 'wrong'));
+  document.querySelectorAll('.ref-answer.show').forEach(el => el.classList.remove('show'));
+  document.querySelectorAll('textarea').forEach(t => t.value = '');
+  document.getElementById('exam-result').classList.remove('show');
+}
+
+// Print-friendly
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('.ref-answer').forEach(r => r.classList.add('show'));
+});
+</script>
+
+</body>
+</html>

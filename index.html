@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大众点评运营系列课 - 四川丰火传媒</title>
+<style>
+  :root {
+    --primary: #1a1a2e;
+    --accent: #c9a96e;
+    --accent-light: #f5ecd7;
+    --bg: #fafaf7;
+    --card-bg: #ffffff;
+    --text: #2c2c2c;
+    --text-light: #666;
+    --border: #e8e4dc;
+    --danger: #d94a4a;
+    --success: #3a8c5c;
+    --warning: #e8a838;
+    --blue: #3b6fb6;
+    --gold: #c9a96e;
+    --tag-pink: #ffe8ec;
+    --tag-blue: #e6f0fa;
+    --tag-green: #e6f7ed;
+    --tab1-color: #3a8c5c;
+    --tab2-color: #3b6fb6;
+    --tab3-color: #c9a96e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+  }
+
+  .series-cover {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 50%, #1a1a2e 100%);
+    color: #fff; text-align: center; padding: 80px 40px; min-height: 400px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .series-cover::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(ellipse at center, rgba(201,169,110,0.08) 0%, transparent 60%);
+  }
+  .series-cover .badge { display:inline-block; padding:4px 16px; border:1px solid rgba(255,255,255,0.3); border-radius:20px; font-size:12px; letter-spacing:3px; margin-bottom:24px; position:relative; }
+  .series-cover h1 { font-size:38px; font-weight:700; letter-spacing:2px; margin-bottom:12px; position:relative; }
+  .series-cover .subtitle { font-size:16px; color:rgba(255,255,255,0.55); letter-spacing:2px; margin-bottom:30px; position:relative; }
+  .series-cover .company { font-size:14px; color:var(--accent); letter-spacing:4px; position:relative; }
+
+  .course-overview { max-width:960px; margin:40px auto; background:var(--card-bg); border-radius:12px; box-shadow:0 2px 20px rgba(0,0,0,0.06); padding:50px; }
+  .course-overview h2 { font-size:22px; margin-bottom:8px; }
+  .course-overview .logic { font-size:14px; color:var(--accent); margin-bottom:28px; }
+  .module-cards { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+  .module-card { border-radius:10px; padding:28px 20px; text-align:center; cursor:pointer; transition:transform 0.2s, box-shadow 0.2s; position:relative; }
+  .module-card:hover { transform:translateY(-2px); box-shadow:0 4px 16px rgba(0,0,0,0.1); }
+  .module-card.m1 { background:linear-gradient(180deg, #e6f7ed, #d4efe0); border:1px solid #a3d9b1; }
+  .module-card.m2 { background:linear-gradient(180deg, #e6f0fa, #d4e4f8); border:1px solid #a3c2e0; }
+  .module-card.m3 { background:linear-gradient(180deg, var(--accent-light), #f0e8d0); border:1px solid var(--accent); }
+  .module-card .mod-icon { font-size:40px; margin-bottom:12px; }
+  .module-card .mod-num { font-size:11px; letter-spacing:3px; opacity:0.5; margin-bottom:6px; }
+  .module-card h3 { font-size:16px; margin-bottom:8px; }
+  .module-card p { font-size:12px; color:var(--text-light); line-height:1.6; }
+
+  .tab-nav-wrap { max-width:960px; margin:0 auto; position:sticky; top:0; z-index:100; background:var(--bg); padding:16px 0; }
+  .tab-nav { display:flex; gap:0; background:var(--card-bg); border-radius:12px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.06); }
+  .tab-nav button { flex:1; padding:16px 20px; border:none; background:#fff; cursor:pointer; font-size:14px; font-weight:500; color:var(--text-light); transition:all 0.2s; font-family:inherit; position:relative; }
+  .tab-nav button.active { color:#fff; font-weight:600; }
+  .tab-nav button.tab1.active { background:var(--tab1-color); }
+  .tab-nav button.tab2.active { background:var(--tab2-color); }
+  .tab-nav button.tab3.active { background:var(--accent); }
+  .tab-nav button .tab-sub { font-size:11px; opacity:0.6; display:block; margin-top:2px; }
+
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+
+  .slide { max-width:960px; margin:0 auto 40px; background:var(--card-bg); border-radius:12px; box-shadow:0 2px 20px rgba(0,0,0,0.06); overflow:hidden; }
+  .section-header { background:var(--primary); color:#fff; padding:24px 40px; display:flex; align-items:center; gap:16px; }
+  .section-header .num { font-size:40px; font-weight:200; color:var(--accent); line-height:1; min-width:60px; }
+  .section-header h2 { font-size:20px; }
+  .section-header .en { font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:2px; }
+  .slide-body { padding:36px 40px; }
+  .tab1-header { background:var(--tab1-color); }
+  .tab1-header .num { color:#d4efe0; }
+  .tab2-header { background:var(--tab2-color); }
+  .tab2-header .num { color:#d4e4f8; }
+
+  .info-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin:16px 0; }
+  .info-card { background:var(--bg); border-radius:8px; padding:18px; border-left:3px solid var(--accent); }
+  .info-card h4 { font-size:14px; color:var(--primary); margin-bottom:6px; }
+  .info-card p { font-size:13px; color:var(--text-light); line-height:1.7; }
+
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:13px; }
+  table th { background:var(--primary); color:#fff; padding:10px 14px; text-align:left; font-weight:500; }
+  table td { padding:10px 14px; border-bottom:1px solid var(--border); }
+  table tr:hover td { background:var(--accent-light); }
+  .table-tag { display:inline-block; padding:2px 8px; border-radius:3px; font-size:11px; font-weight:500; }
+  .table-tag.keep { background:var(--tag-green); color:var(--success); }
+  .table-tag.remove { background:var(--tag-pink); color:var(--danger); }
+  .table-tag.caution { background:#fff3e0; color:var(--warning); }
+
+  .highlight-box { background:linear-gradient(135deg, var(--accent-light), #faf6ed); border:1px solid var(--accent); border-radius:8px; padding:22px; margin:16px 0; }
+  .highlight-box h3 { color:var(--primary); font-size:16px; margin-bottom:10px; }
+  .highlight-box p { font-size:13px; line-height:1.8; }
+  .danger-box { background:#fff5f5; border:1px solid #ffcccc; border-radius:8px; padding:22px; margin:16px 0; }
+  .danger-box h3 { color:var(--danger); font-size:16px; margin-bottom:10px; }
+  .tip-banner { padding:12px 18px; border-radius:6px; margin:14px 0; font-size:13px; display:flex; align-items:flex-start; gap:10px; }
+  .tip-banner .icon { font-size:16px; flex-shrink:0; }
+  .tip-banner.info { background:#e6f0fa; border-left:3px solid var(--blue); }
+  .tip-banner.warn { background:#fff3e0; border-left:3px solid var(--warning); }
+  .tip-banner.success { background:#e6f7ed; border-left:3px solid var(--success); }
+
+  .flow-steps { display:flex; gap:10px; margin:20px 0; flex-wrap:wrap; }
+  .flow-step { flex:1; min-width:140px; background:var(--bg); border-radius:8px; padding:16px; text-align:center; }
+  .flow-step .step-num { width:28px; height:28px; background:var(--accent); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 8px; font-weight:700; font-size:13px; }
+  .flow-step h4 { font-size:13px; margin-bottom:4px; }
+  .flow-step p { font-size:11px; color:var(--text-light); }
+
+  .week-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin:16px 0; }
+  .week-card { border-radius:10px; overflow:hidden; border:1px solid var(--border); }
+  .week-card .week-header { padding:14px 16px; color:#fff; font-weight:600; font-size:14px; display:flex; align-items:center; gap:8px; }
+  .week-card .week-header.w1 { background:var(--tab1-color); }
+  .week-card .week-header.w2 { background:#4a9c6c; }
+  .week-card .week-header.w3 { background:var(--accent); }
+  .week-card .week-header.w4 { background:var(--blue); }
+  .week-card .week-body { padding:16px; font-size:12px; }
+  .week-card .week-body ul { list-style:none; padding:0; }
+  .week-card .week-body li { padding:5px 0; padding-left:16px; position:relative; line-height:1.6; }
+  .week-card .week-body li::before { content:'•'; position:absolute; left:2px; color:var(--accent); font-weight:bold; }
+
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:16px 0; }
+  .compare-card { border-radius:8px; padding:22px; }
+  .compare-card.bad { background:#fff5f5; border:1px solid #ffcccc; }
+  .compare-card.good { background:#e6f7ed; border:1px solid #a3d9b1; }
+  .compare-card h4 { font-size:14px; margin-bottom:10px; }
+  .compare-card ul { list-style:none; padding:0; }
+  .compare-card li { padding:5px 0; font-size:12px; padding-left:18px; position:relative; line-height:1.6; }
+  .compare-card.bad li::before { content:'✕'; position:absolute; left:0; color:var(--danger); }
+  .compare-card.good li::before { content:'✓'; position:absolute; left:0; color:var(--success); }
+
+  .script-box { background:#f8f8f2; border:1px solid #e0e0d8; border-radius:6px; padding:14px 18px; margin:10px 0; font-size:13px; line-height:2; }
+  .script-box .role { color:var(--accent); font-weight:600; }
+  .script-box .line { padding-left:14px; border-left:2px solid var(--border); margin:3px 0; }
+
+  /* Tier cards - LV based */
+  .tier-cards { display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; margin:20px 0; }
+  .tier-card { border-radius:10px; padding:24px 16px; text-align:center; }
+  .tier-card.tier-lo { background:linear-gradient(180deg, #faf6ed, #f5ecd7); border:1px solid #d4c5a0; }
+  .tier-card.tier-hi { background:linear-gradient(180deg, #1a1a2e, #2d2d44); border:1px solid #c9a96e; color:#fff; }
+  .tier-card .tier-icon { font-size:32px; margin-bottom:10px; }
+  .tier-card .tier-name { font-size:14px; font-weight:700; margin-bottom:3px; }
+  .tier-card .tier-lv { display:inline-block; background:rgba(201,169,110,0.3); padding:2px 10px; border-radius:10px; font-size:11px; margin-bottom:10px; }
+  .tier-card .tier-reward { font-size:17px; font-weight:700; color:var(--accent); }
+  .tier-card.tier-hi .tier-reward { color:#f5d88a; }
+  .tier-card .tier-note { font-size:11px; opacity:0.6; margin-top:6px; }
+
+  /* Gantt Chart */
+  .gantt-wrap { margin:20px 0; overflow-x:auto; }
+  .gantt { width:100%; border-collapse:collapse; font-size:12px; min-width:600px; }
+  .gantt th { background:var(--primary); color:#fff; padding:8px 10px; text-align:center; font-weight:500; white-space:nowrap; }
+  .gantt th:first-child { text-align:left; min-width:120px; }
+  .gantt td { padding:10px 8px; border-bottom:1px solid var(--border); text-align:center; }
+  .gantt td:first-child { text-align:left; font-weight:500; font-size:12px; }
+  .gantt .bar-cell { padding:4px 3px; }
+  .gantt .bar { height:24px; border-radius:4px; margin:0 auto; min-width:8px; }
+  .gantt .bar.green { background:linear-gradient(90deg, #3a8c5c, #4aac7c); }
+  .gantt .bar.blue { background:linear-gradient(90deg, #3b6fb6, #5b8fd6); }
+  .gantt .bar.gold { background:linear-gradient(90deg, #c9a96e, #d9b97e); }
+  .gantt .bar.orange { background:linear-gradient(90deg, #e8a838, #f0c060); }
+  .gantt .bar.gray { background:linear-gradient(90deg, #999, #bbb); }
+  .gantt-legend { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:12px; font-size:11px; }
+  .gantt-legend span { display:flex; align-items:center; gap:4px; }
+  .gantt-legend .dot { width:10px; height:10px; border-radius:2px; flex-shrink:0; }
+
+  .img-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin:16px 0; }
+  .img-grid img { width:100%; border-radius:8px; border:1px solid var(--border); cursor:pointer; transition:transform 0.2s; }
+  .img-grid img:hover { transform:scale(1.02); }
+  .img-caption { font-size:11px; color:var(--text-light); text-align:center; margin-top:4px; }
+
+  .bad-review-card { border:1px solid #ffcccc; border-radius:8px; overflow:hidden; background:#fff; }
+  .bad-review-card .bad-label { background:var(--danger); color:#fff; padding:6px 12px; font-size:12px; font-weight:600; text-align:center; }
+  .bad-review-card .bad-body { padding:12px; }
+  .bad-review-card img { width:100%; border-radius:4px; }
+
+  .slide-footer { padding:10px 40px; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-size:11px; color:var(--text-light); }
+  .lightbox { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:999; justify-content:center; align-items:center; }
+  .lightbox.active { display:flex; }
+  .lightbox img { max-width:90%; max-height:90%; border-radius:8px; }
+  .lightbox .close { position:absolute; top:20px; right:30px; color:#fff; font-size:32px; cursor:pointer; }
+
+  /* case card */
+  .case-card { background:linear-gradient(135deg, #faf6ed, #fff); border:2px solid var(--accent); border-radius:10px; padding:24px; margin:20px 0; }
+  .case-card .case-tag { display:inline-block; background:var(--accent); color:#fff; padding:2px 10px; border-radius:4px; font-size:11px; font-weight:600; margin-bottom:10px; }
+  .case-card h3 { font-size:16px; margin-bottom:6px; }
+  .case-card .case-meta { font-size:12px; color:var(--text-light); margin-bottom:12px; }
+  .case-card .case-logic { font-size:13px; line-height:1.8; }
+  .case-card .case-result { margin-top:12px; padding:12px 16px; background:var(--accent-light); border-radius:6px; font-size:13px; }
+
+  @media (max-width:768px) {
+    .slide { margin:12px 8px; } .slide-body, .section-header { padding:20px; }
+    .module-cards { grid-template-columns:1fr; } .tier-cards { grid-template-columns:1fr; }
+    .compare-grid { grid-template-columns:1fr; } .img-grid { grid-template-columns:1fr 1fr; }
+    .course-overview { margin:16px; padding:28px; } .series-cover h1 { font-size:26px; }
+    .tab-nav button { font-size:12px; padding:12px 10px; } .gantt { font-size:10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="series-cover">
+  <div class="badge">DIANPING OPERATIONS COURSE</div>
+  <h1>大众点评运营系列课</h1>
+  <div class="subtitle">从打基础到长效运营的完整方法论</div>
+  <div class="company">四川丰火传媒有限公司</div>
+</div>
+
+<!-- COURSE OVERVIEW -->
+<div class="course-overview">
+  <h2>课程体系</h2>
+  <div class="logic">新店基建先行 → 全时段精细化运营 → 评价体系长效管理</div>
+  <div class="module-cards">
+    <div class="module-card m1" onclick="document.querySelector('.tab-nav button.tab1').click(); window.scrollTo({top:document.querySelector('.tab-nav-wrap').offsetTop-20,behavior:'smooth'});">
+      <div class="mod-icon">🏗️</div><div class="mod-num">MODULE 1</div>
+      <h3>新店首月运营计划</h3><p>先打基础再做推广。从页面完善、物料准备到首轮推广的完整SOP</p>
+    </div>
+    <div class="module-card m2" onclick="document.querySelector('.tab-nav button.tab2').click(); window.scrollTo({top:document.querySelector('.tab-nav-wrap').offsetTop-20,behavior:'smooth'});">
+      <div class="mod-icon">📊</div><div class="mod-num">MODULE 2</div>
+      <h3>全时段运营指南</h3><p>榜单规则、营销工具、经营流程、免费菜活动方案的完整覆盖</p>
+    </div>
+    <div class="module-card m3" onclick="document.querySelector('.tab-nav button.tab3').click(); window.scrollTo({top:document.querySelector('.tab-nav-wrap').offsetTop-20,behavior:'smooth'});">
+      <div class="mod-icon">⭐</div><div class="mod-num">MODULE 3</div>
+      <h3>评价体系</h3><p>星级机制、评价健康度、差评应对、低质量评价识别与规避</p>
+    </div>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav-wrap">
+  <div class="tab-nav">
+    <button class="tab1 active" onclick="switchTab('tab1',this)">新店首月计划<span class="tab-sub">第1-4周 · 基建到推广</span></button>
+    <button class="tab2" onclick="switchTab('tab2',this)">全时段运营指南<span class="tab-sub">规则 · 工具 · 经营 · 活动</span></button>
+    <button class="tab3" onclick="switchTab('tab3',this)">评价体系<span class="tab-sub">机制 · 健康度 · 差评管理</span></button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB 1: 新店首月运营计划 -->
+<!-- ============================================================ -->
+<div id="tab1" class="tab-content active">
+
+  <!-- 1-1 核心逻辑 + 总甘特图 -->
+  <div class="slide">
+    <div class="section-header tab1-header">
+      <div class="num">1-1</div><div><h2>新店首月运营 —— 核心逻辑</h2><div class="en">先打基础 再做推广</div></div>
+    </div>
+    <div class="slide-body">
+
+      <div style="text-align:center; padding:10px 0 20px;">
+        <div style="display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div style="background:#e6f7ed; border:1px solid #a3d9b1; padding:14px 22px; border-radius:10px; text-align:center;">
+            <div style="font-size:22px; margin-bottom:4px;">🔧</div><div style="font-weight:700; font-size:14px;">基础建设</div><div style="font-size:11px; color:var(--text-light);">Week 1-2</div>
+          </div>
+          <div style="font-size:24px; color:var(--accent);">→</div>
+          <div style="background:#e6f0fa; border:1px solid #a3c2e0; padding:14px 22px; border-radius:10px; text-align:center;">
+            <div style="font-size:22px; margin-bottom:4px;">🚀</div><div style="font-weight:700; font-size:14px;">首轮推广</div><div style="font-size:11px; color:var(--text-light);">Week 3</div>
+          </div>
+          <div style="font-size:24px; color:var(--accent);">→</div>
+          <div style="background:var(--accent-light); border:1px solid var(--accent); padding:14px 22px; border-radius:10px; text-align:center;">
+            <div style="font-size:22px; margin-bottom:4px;">📈</div><div style="font-weight:700; font-size:14px;">复盘迭代</div><div style="font-size:11px; color:var(--text-light);">Week 4</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 首月总览甘特图 -->
+      <div style="margin:20px 0;">
+        <h3 style="font-size:15px; margin-bottom:10px;">首月任务甘特图（全流程一览）</h3>
+        <div class="gantt-legend">
+          <span><span class="dot" style="background:linear-gradient(90deg,#3a8c5c,#4aac7c);"></span> 基础建设</span>
+          <span><span class="dot" style="background:linear-gradient(90deg,#3b6fb6,#5b8fd6);"></span> 内部准备</span>
+          <span><span class="dot" style="background:linear-gradient(90deg,#c9a96e,#d9b97e);"></span> 推广执行</span>
+          <span><span class="dot" style="background:linear-gradient(90deg,#e8a838,#f0c060);"></span> 数据复盘</span>
+        </div>
+        <div class="gantt-wrap">
+          <table class="gantt">
+            <thead><tr><th>任务线</th><th>W1<br>D1-7</th><th>W2<br>D8-14</th><th>W3<br>D15-21</th><th>W4<br>D22-30</th></tr></thead>
+            <tbody>
+              <tr><td>POI页面完善</td>
+                <td colspan="1" class="bar-cell"><div class="bar green" style="width:100%;"></div></td>
+                <td colspan="3"></td>
+              </tr>
+              <tr><td>团购套餐搭建</td>
+                <td colspan="1" class="bar-cell"><div class="bar green" style="width:100%;"></div></td>
+                <td colspan="3"></td>
+              </tr>
+              <tr><td>视觉素材上传</td>
+                <td colspan="1" class="bar-cell"><div class="bar green" style="width:80%;"></div></td>
+                <td colspan="1" class="bar-cell"><div class="bar green" style="width:100%;"></div></td>
+                <td colspan="2"></td>
+              </tr>
+              <tr><td>员工培训</td>
+                <td></td>
+                <td colspan="1" class="bar-cell"><div class="bar blue" style="width:100%;"></div></td>
+                <td colspan="2"></td>
+              </tr>
+              <tr><td>物料制作</td>
+                <td></td>
+                <td colspan="1" class="bar-cell"><div class="bar blue" style="width:100%;"></div></td>
+                <td colspan="2"></td>
+              </tr>
+              <tr><td>目标制度落地</td>
+                <td></td>
+                <td colspan="1" class="bar-cell"><div class="bar blue" style="width:80%;"></div></td>
+                <td colspan="1" class="bar-cell"><div class="bar blue" style="width:60%;"></div></td>
+                <td></td>
+              </tr>
+              <tr><td>达人探店</td>
+                <td colspan="2"></td>
+                <td colspan="1" class="bar-cell"><div class="bar gold" style="width:100%;"></div></td>
+                <td></td>
+              </tr>
+              <tr><td>推广通投放</td>
+                <td colspan="2"></td>
+                <td colspan="1" class="bar-cell"><div class="bar gold" style="width:100%;"></div></td>
+                <td></td>
+              </tr>
+              <tr><td>团购活动上线</td>
+                <td colspan="2"></td>
+                <td colspan="1" class="bar-cell"><div class="bar gold" style="width:100%;"></div></td>
+                <td></td>
+              </tr>
+              <tr><td>数据收集分析</td>
+                <td colspan="3"></td>
+                <td colspan="1" class="bar-cell"><div class="bar orange" style="width:100%;"></div></td>
+              </tr>
+              <tr><td>策略调整迭代</td>
+                <td colspan="3"></td>
+                <td colspan="1" class="bar-cell"><div class="bar orange" style="width:100%;"></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <h3>为什么不能跳过基础直接推广？</h3>
+        <p>① <b>页面不完善 = 流量浪费：</b>推广引入的用户看到信息不全的门店页面，跳出率极高，转化率极低。<br>② <b>团购未准备好 = 无法承接：</b>推广吸引来的用户在平台找不到合适的购买选项，等于为竞对引流。<br>③ <b>员工无培训 = 口碑风险：</b>突然涌入的客流如果服务跟不上，差评会直接拉低新店起步星级。<br>④ <b>评价体系未启动 = 无数据积累：</b>推广期产生的评价是撬动后续自然流量的杠杆，没有基础就是一次性曝光投入。</p>
+      </div>
+      <div class="tip-banner info"><span class="icon">💡</span><span><b>参考模型：</b>美团点评官方出品的新店开业计划，基础环节占到首月工作量的60%以上。甘特图中绿色=基础建设，蓝色=内部准备，金色=推广执行，橙色=复盘。</span></div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 新店首月计划</span><span>1-1</span></div>
+  </div>
+
+  <!-- 1-2 第1周 -->
+  <div class="slide">
+    <div class="section-header tab1-header">
+      <div class="num">1-2</div><div><h2>第1周：平台基础搭建</h2><div class="en">FOUNDATION WEEK</div></div>
+    </div>
+    <div class="slide-body">
+      <div class="week-grid">
+        <div class="week-card">
+          <div class="week-header w1">📍 POI页面完善</div>
+          <div class="week-body"><ul>
+            <li>门店地址、电话、营业时间核实</li><li>门头照、环境照、菜品照上传（≥15张）</li><li>招牌菜设置（5-8道核心菜品）</li><li>商户标签完善（菜系/场景/特色）</li><li>品牌故事/新鲜事内容发布</li>
+          </ul></div>
+        </div>
+        <div class="week-card">
+          <div class="week-header w1">🛒 团购套餐搭建</div>
+          <div class="week-body"><ul>
+            <li>设置2-3档梯级套餐</li><li>入门款：引流价锚定（如双人餐99起）</li><li>主推款：核心利润品（2-4人餐）</li><li>高档款：品质展示（4-6人宴请）</li><li>代金券设置（建议88抵100）</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <!-- Week 1 Gantt -->
+      <div style="margin-top:24px;">
+        <h3 style="font-size:14px; margin-bottom:8px; color:var(--tab1-color);">Week 1 甘特图</h3>
+        <div class="gantt-wrap">
+          <table class="gantt">
+            <thead><tr><th>任务</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th><th>D7</th></tr></thead>
+            <tbody>
+              <tr><td>POI信息核实</td><td class="bar-cell" colspan="2"><div class="bar green" style="width:100%;"></div></td><td colspan="5"></td></tr>
+              <tr><td>视觉素材拍摄/收集</td><td class="bar-cell" colspan="3"><div class="bar green" style="width:100%;"></div></td><td colspan="4"></td></tr>
+              <tr><td>素材上传+标签</td><td colspan="3"></td><td class="bar-cell" colspan="2"><div class="bar green" style="width:100%;"></div></td><td colspan="2"></td></tr>
+              <tr><td>招牌菜设置</td><td colspan="2"></td><td class="bar-cell" colspan="2"><div class="bar green" style="width:100%;"></div></td><td colspan="3"></td></tr>
+              <tr><td>团购套餐设计+上线</td><td class="bar-cell" colspan="1"><div class="bar green" style="width:40%;"></div></td><td class="bar-cell" colspan="3"><div class="bar green" style="width:100%;"></div></td><td colspan="3"></td></tr>
+              <tr><td>新鲜事发布</td><td colspan="4"></td><td class="bar-cell" colspan="2"><div class="bar green" style="width:100%;"></div></td><td></td></tr>
+              <tr><td>免费试/V特权申请</td><td colspan="5"></td><td class="bar-cell" colspan="1"><div class="bar green" style="width:100%;"></div></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <table style="margin-top:20px;">
+        <thead><tr><th>基建项目</th><th>具体要求</th><th>完成标准</th><th>负责人</th></tr></thead>
+        <tbody>
+          <tr><td>POI信息</td><td>地址/电话/时长100%准确</td><td>平台审核通过</td><td>运营</td></tr>
+          <tr><td>视觉素材</td><td>≥15张高清图片，分类标签完整</td><td>3个分类各有≥5张</td><td>品牌方+运营</td></tr>
+          <tr><td>招牌菜</td><td>设置5-8道，含菜品描述+主图</td><td>每道菜有独立介绍</td><td>品牌方</td></tr>
+          <tr><td>团购套餐</td><td>2-3档套餐，搭配合理</td><td>上线审核通过</td><td>运营</td></tr>
+          <tr><td>新鲜事</td><td>发布1-2条品牌相关内容</td><td>发布成功</td><td>运营</td></tr>
+          <tr><td>免费试/V特权</td><td>提交免费试申请，设置V特权权益</td><td>平台审核中/通过</td><td>运营</td></tr>
+        </tbody>
+      </table>
+
+      <div class="danger-box" style="margin-top:16px;">
+        <h3>⚠ 第1周绝对不能做的事</h3>
+        <ul style="font-size:13px; list-style:none; padding:0;">
+          <li style="padding:3px 0;">✕ 不要开启推广通/CPC投放（页面不完善时投放 = 烧钱）</li>
+          <li style="padding:3px 0;">✕ 不要急于组织达人探店（基础不牢，探店效果大打折扣）</li>
+          <li style="padding:3px 0;">✕ 不要刷评价（新店保护期内尤其敏感，一旦触发处罚可能影响长期权重）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 新店首月计划</span><span>1-2</span></div>
+  </div>
+
+  <!-- 1-3 第2周 -->
+  <div class="slide">
+    <div class="section-header tab1-header">
+      <div class="num">1-3</div><div><h2>第2周：品牌方内部准备</h2><div class="en">INTERNAL PREPARATION</div></div>
+    </div>
+    <div class="slide-body">
+      <div class="week-grid">
+        <div class="week-card">
+          <div class="week-header w2">🎓 员工培训</div>
+          <div class="week-body"><ul>
+            <li>大众点评基础规则培训</li><li>打卡引导话术全员掌握</li><li>LV等级识别与差异化服务</li><li>差评预防与服务补救流程</li><li>免费菜活动SOP培训</li>
+          </ul></div>
+        </div>
+        <div class="week-card">
+          <div class="week-header w2">🎯 目标制度</div>
+          <div class="week-body"><ul>
+            <li>制定首月打卡目标</li><li>团购核销目标分解</li><li>评价数量&质量目标</li><li>员工激励奖惩制度</li><li>数据追踪机制建立</li>
+          </ul></div>
+        </div>
+        <div class="week-card">
+          <div class="week-header w2">📋 物料制作</div>
+          <div class="week-body"><ul>
+            <li>桌卡/桌贴打卡引导物料</li><li>收银台/等位区展示物料</li><li>免费菜活动告知物料</li><li>菜单/套餐卡视觉统一</li><li>数字化物料（朋友圈海报等）</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <!-- Week 2 Gantt -->
+      <div style="margin-top:24px;">
+        <h3 style="font-size:14px; margin-bottom:8px; color:#4a9c6c;">Week 2 甘特图</h3>
+        <div class="gantt-wrap">
+          <table class="gantt">
+            <thead><tr><th>任务</th><th>D8</th><th>D9</th><th>D10</th><th>D11</th><th>D12</th><th>D13</th><th>D14</th></tr></thead>
+            <tbody>
+              <tr><td>平台规则培训</td><td class="bar-cell" colspan="1"><div class="bar blue" style="width:100%;"></div></td><td colspan="6"></td></tr>
+              <tr><td>打卡话术演练</td><td colspan="1"></td><td class="bar-cell" colspan="2"><div class="bar blue" style="width:100%;"></div></td><td colspan="4"></td></tr>
+              <tr><td>LV等级识别培训</td><td colspan="2"></td><td class="bar-cell" colspan="1"><div class="bar blue" style="width:100%;"></div></td><td colspan="4"></td></tr>
+              <tr><td>免费菜SOP培训</td><td colspan="3"></td><td class="bar-cell" colspan="1"><div class="bar blue" style="width:100%;"></div></td><td colspan="3"></td></tr>
+              <tr><td>桌卡/物料设计</td><td class="bar-cell" colspan="2"><div class="bar blue" style="width:100%;"></div></td><td colspan="5"></td></tr>
+              <tr><td>物料制作+到店</td><td colspan="2"></td><td class="bar-cell" colspan="3"><div class="bar blue" style="width:100%;"></div></td><td colspan="2"></td></tr>
+              <tr><td>目标奖惩制度定稿</td><td class="bar-cell" colspan="1"><div class="bar blue" style="width:100%;"></div></td><td class="bar-cell" colspan="1"><div class="bar blue" style="width:60%;"></div></td><td colspan="5"></td></tr>
+              <tr><td>全员考核</td><td colspan="5"></td><td class="bar-cell" colspan="1"><div class="bar blue" style="width:100%;"></div></td><td></td></tr>
+              <tr><td>物料到店上架</td><td colspan="5"></td><td class="bar-cell" colspan="2"><div class="bar blue" style="width:100%;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top:20px;">
+        <h3>员工培训核心内容清单</h3>
+        <table>
+          <thead><tr><th>培训模块</th><th>核心内容</th><th>考核方式</th></tr></thead>
+          <tbody>
+            <tr><td>平台知识</td><td>点评星级机制、榜单逻辑、打卡价值</td><td>笔试</td></tr>
+            <tr><td>打卡引导</td><td>三种场景话术（首访/回头客/铁粉）</td><td>模拟演练</td></tr>
+            <tr><td>用户识别</td><td>团购核销时识别LV等级的方法</td><td>实操考核</td></tr>
+            <tr><td>差评预防</td><td>餐中服务弥补时机、离店话术</td><td>案例分析</td></tr>
+            <tr><td><b>禁止行为</b></td><td><b>不要求写评价、不指导拍照、不要求字数</b></td><td><b>重点强调</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 新店首月计划</span><span>1-3</span></div>
+  </div>
+
+  <!-- 1-4 第3周 -->
+  <div class="slide">
+    <div class="section-header tab1-header">
+      <div class="num">1-4</div><div><h2>第3周：首轮推广启动</h2><div class="en">LAUNCH WEEK</div></div>
+    </div>
+    <div class="slide-body">
+      <div class="week-grid">
+        <div class="week-card">
+          <div class="week-header w3">📸 达人探店</div>
+          <div class="week-body"><ul>
+            <li>筛选10-20位本地生活达人</li><li>LV5+优先，评价质量优先于粉丝量</li><li>不要求必须给好评</li><li>提供品牌brief但允许个性化表达</li><li>第1批统一到店→复盘→第2批</li>
+          </ul></div>
+        </div>
+        <div class="week-card">
+          <div class="week-header w3">🎫 团购活动上线</div>
+          <div class="week-body"><ul>
+            <li>开业特惠套餐限时上线</li><li>搭配收藏打卡+分LV等级免费菜活动</li><li>开启V特权权益入口</li><li>设置到店礼（打卡即赠）</li><li>监控团购购买与核销数据</li>
+          </ul></div>
+        </div>
+        <div class="week-card">
+          <div class="week-header w3">📊 推广通投放</div>
+          <div class="week-body"><ul>
+            <li>基础搭建确认后再开启投放</li><li>初始日预算200-500元</li><li>定向周边3-5km范围</li><li>关注点击率与转化率</li><li>根据数据逐步优化出价</li>
+          </ul></div>
+        </div>
+      </div>
+
+      <!-- Week 3 Gantt -->
+      <div style="margin-top:24px;">
+        <h3 style="font-size:14px; margin-bottom:8px; color:var(--accent);">Week 3 甘特图</h3>
+        <div class="gantt-wrap">
+          <table class="gantt">
+            <thead><tr><th>任务</th><th>D15</th><th>D16</th><th>D17</th><th>D18</th><th>D19</th><th>D20</th><th>D21</th></tr></thead>
+            <tbody>
+              <tr><td>达人探店第1批（统一到店）</td><td class="bar-cell" colspan="1"><div class="bar gold" style="width:100%;"></div></td><td colspan="6"></td></tr>
+              <tr><td>第1批复盘验证</td><td colspan="1"></td><td class="bar-cell" colspan="3"><div class="bar gold" style="width:60%;"></div></td><td colspan="3"></td></tr>
+              <tr><td>达人探店第2批（复盘后启动）</td><td colspan="4"></td><td class="bar-cell" colspan="1"><div class="bar gold" style="width:100%;"></div></td><td colspan="2"></td></tr>
+              <tr><td>推广通开启</td><td class="bar-cell" colspan="7"><div class="bar gold" style="width:100%;"></div></td></tr>
+              <tr><td>团购活动正式上线</td><td class="bar-cell" colspan="7"><div class="bar gold" style="width:100%;"></div></td></tr>
+              <tr><td>素材二次分发(小红书等)</td><td colspan="2"></td><td class="bar-cell" colspan="3"><div class="bar gold" style="width:100%;"></div></td><td colspan="2"></td></tr>
+              <tr><td>每日数据监控</td><td class="bar-cell" colspan="7"><div class="bar gold" style="width:60%;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top:20px;">
+        <h3>首轮推广关键注意事项</h3>
+        <p>① 达人探店<b>统一安排</b>：完成基础线上搭建（团购、五图等）后，统一一天到店探店。第1批结束后复盘验证效果，确认无误后再开启第2批。<br>② 不要在同一个时段安排过多达人同时到店。<br>③ 推广通开启后<b>每日查看数据</b>，首周仅做数据积累不做大规模调整。</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 新店首月计划</span><span>1-4</span></div>
+  </div>
+
+  <!-- 1-5 第4周 -->
+  <div class="slide">
+    <div class="section-header tab1-header">
+      <div class="num">1-5</div><div><h2>第4周：数据复盘 &amp; 策略迭代</h2><div class="en">REVIEW &amp; ITERATE</div></div>
+    </div>
+    <div class="slide-body">
+      <table>
+        <thead><tr><th>复盘维度</th><th>核心指标</th><th>首月健康参考值</th><th>异常处理</th></tr></thead>
+        <tbody>
+          <tr><td>页面数据</td><td>浏览量、收藏量、停留时长</td><td>收藏率 ≥ 日均浏览的5%</td><td>检查页面内容吸引力，优化头图/招牌菜</td></tr>
+          <tr><td>团购数据</td><td>购买量、核销量、核销率</td><td>核销率 ≥ 60%</td><td>核销率低→检查套餐性价比</td></tr>
+          <tr><td>打卡数据</td><td>日均打卡数、打卡/到店比</td><td>打卡/到店 ≥ 15%</td><td>检查打卡引导物料+话术执行</td></tr>
+          <tr><td>评价数据</td><td>评价总量、优质评价比、星级</td><td>首月≥10条，优质≥40%</td><td>数量不足→加强打卡引导</td></tr>
+          <tr><td>推广效果</td><td>推广通CPC、CTR、转化成本</td><td>单次转化成本 ≤ 预算30%</td><td>成本过高→缩减范围、优化关键词</td></tr>
+          <tr><td>服务数据</td><td>差评率、客诉量、问题类型</td><td>差评率 ≤ 总评价的10%</td><td>识别服务短板，针对培训</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Week 4 Gantt -->
+      <div style="margin-top:24px;">
+        <h3 style="font-size:14px; margin-bottom:8px; color:var(--blue);">Week 4 甘特图</h3>
+        <div class="gantt-wrap">
+          <table class="gantt">
+            <thead><tr><th>任务</th><th>D22</th><th>D23</th><th>D24</th><th>D25</th><th>D26</th><th>D27</th><th>D28</th><th>D29</th><th>D30</th></tr></thead>
+            <tbody>
+              <tr><td>全维度数据导出</td><td class="bar-cell" colspan="1"><div class="bar orange" style="width:100%;"></div></td><td colspan="8"></td></tr>
+              <tr><td>逐项对标目标</td><td></td><td class="bar-cell" colspan="2"><div class="bar orange" style="width:100%;"></div></td><td colspan="6"></td></tr>
+              <tr><td>短板根因分析</td><td colspan="2"></td><td class="bar-cell" colspan="1"><div class="bar orange" style="width:100%;"></div></td><td colspan="6"></td></tr>
+              <tr><td>次月策略方案</td><td colspan="3"></td><td class="bar-cell" colspan="2"><div class="bar orange" style="width:100%;"></div></td><td colspan="4"></td></tr>
+              <tr><td>与品牌方复盘会</td><td colspan="5"></td><td class="bar-cell" colspan="2"><div class="bar orange" style="width:100%;"></div></td><td colspan="2"></td></tr>
+              <tr><td>次月计划启动</td><td colspan="7"></td><td class="bar-cell" colspan="2"><div class="bar orange" style="width:100%;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tip-banner success" style="margin-top:20px;"><span class="icon">✅</span><span><b>首月完成后进入全时段运营阶段。</b>参考"全时段运营指南"Tab中的完整方法论，持续优化门店在平台的长期表现。</span></div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 新店首月计划</span><span>1-5</span></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB 2: 全时段运营指南 -->
+<!-- ============================================================ -->
+<div id="tab2" class="tab-content">
+
+  <!-- 2-1 基础规则 -->
+  <div class="slide">
+    <div class="section-header tab2-header"><div class="num">2-1</div><div><h2>运营基础规则</h2><div class="en">PLATFORM RULES</div></div></div>
+    <div class="slide-body">
+      <div class="info-grid">
+        <div class="info-card"><h4>星级计算周期</h4><p>基于近180天评价数据动态计算，每日更新。新店保护期内基础薄弱，需稳定积累真实评价。</p></div>
+        <div class="info-card"><h4>诚信分机制</h4><p>每位用户拥有诚信分，异常评价会被系统自动降权或折叠。</p></div>
+        <div class="info-card"><h4>评价权重维度</h4><p>星级综合考量：评价者LV等级、内容质量、图片丰富度、历史行为可信度。</p></div>
+        <div class="info-card"><h4>新店保护期</h4><p>新店上线有一定保护机制，首条优质评价对后续星级走势有锚定效应。</p></div>
+      </div>
+      <div class="highlight-box"><h3>核心认知</h3><p>大众点评不是"好评越多星级越高"。平台核心逻辑是<b>评价健康度</b>——真实、多样、持续的评价组合，远胜于集中爆发的同质化好评。</p></div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 全时段指南</span><span>2-1</span></div>
+  </div>
+
+  <!-- 2-2 榜单 -->
+  <div class="slide">
+    <div class="section-header tab2-header"><div class="num">2-2</div><div><h2>大众点评榜单体系</h2><div class="en">RANKING SYSTEM</div></div></div>
+    <div class="slide-body">
+      <table>
+        <thead><tr><th>榜单类型</th><th>核心指标</th><th>上榜策略重点</th></tr></thead>
+        <tbody>
+          <tr><td><strong>热门榜</strong></td><td>浏览量、收藏量、团购销量、打卡数</td><td>增加曝光+引导收藏+刺激团购转化</td></tr>
+          <tr><td><strong>好评榜</strong></td><td>评价数量、评价质量、星级稳定</td><td>引导真实优质评价，注重内容多样性</td></tr>
+          <tr><td><strong>销量榜</strong></td><td>团购核销量、代金券使用量</td><td>优化团购套餐设计，提升核销率</td></tr>
+          <tr><td><strong>口味/环境/服务榜</strong></td><td>对应维度的评价关键词密度</td><td>引导自然提及关键词</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight-box"><h3>热门榜计算要点</h3><p>热门榜 = 近7天数据综合加权：维持稳定浏览量 → 提升收藏率 → 促进团购核销 → 引导真实打卡。四项均衡发展才能持续霸榜。</p></div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 全时段指南</span><span>2-2</span></div>
+  </div>
+
+  <!-- 2-3 营销工具 -->
+  <div class="slide">
+    <div class="section-header tab2-header"><div class="num">2-3</div><div><h2>营销工具 —— 流量提升</h2><div class="en">MARKETING TOOLS</div></div></div>
+    <div class="slide-body">
+      <div class="info-grid">
+        <div class="info-card"><h4>常规打卡</h4><p>用户在门店页面点击"打卡"记录到店行为。打卡数影响热门榜排名。</p></div>
+        <div class="info-card"><h4>阶梯打卡</h4><p>累计打卡获得平台奖励或商家权益，提升用户粘性和复购率。是免费菜活动的基础机制。</p></div>
+        <div class="info-card"><h4>小推车打卡</h4><p>门店页面引导入口+图文内容吸引打卡，提升地图/话题页曝光。</p></div>
+        <div class="info-card"><h4>团购套餐</h4><p>2-3档梯级套餐覆盖不同消费场景和预算，是吸引新客的核心武器。</p></div>
+      </div>
+      <div class="tip-banner info"><span class="icon">💡</span><span>关键数据：高星级门店日均打卡用户中约3.5%转化为写评价用户。每50个打卡约产出10条评价，其中约5条优质评价。</span></div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 全时段指南</span><span>2-3</span></div>
+  </div>
+
+  <!-- 2-4 经营流程 -->
+  <div class="slide">
+    <div class="section-header tab2-header"><div class="num">2-4</div><div><h2>餐前·餐中·餐后 经营流程</h2><div class="en">FULL JOURNEY</div></div></div>
+    <div class="slide-body">
+      <div class="info-grid" style="grid-template-columns:repeat(3, 1fr);">
+        <div class="info-card" style="border-left-color:var(--blue);">
+          <h4 style="color:var(--blue);">餐前</h4>
+          <p><strong>团购套餐设计</strong></p><p>• 梯级定价覆盖不同客群</p><p>• 套餐内容有记忆点</p><p><strong>到店识别</strong></p><p>• 识别团购用户/高LV用户</p>
+        </div>
+        <div class="info-card" style="border-left-color:var(--accent);">
+          <h4 style="color:var(--accent);">餐中</h4>
+          <p><strong>打卡引导</strong></p><p>• 桌卡物料放置（非强制）</p><p>• 服务员适时口头引导</p><p><strong>免费菜赠送</strong></p><p>• 桌访时自然赠送</p><p>• 创造惊喜而非交换感</p>
+        </div>
+        <div class="info-card" style="border-left-color:var(--success);">
+          <h4 style="color:var(--success);">餐后</h4>
+          <p><strong>服务跟进</strong></p><p>• 离店礼貌告别</p><p>• 异常情况及时补救</p><p><strong>数据复盘</strong></p><p>• 当日打卡/团购/评价数据</p>
+        </div>
+      </div>
+      <div class="highlight-box" style="margin-top:20px;"><h3>关键转化率</h3><p>到店顾客约<b>20%</b>是核心用户，贡献约<b>80%</b>的优质评价。资源集中投在这20%身上，ROI最高。</p></div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 全时段指南</span><span>2-4</span></div>
+  </div>
+
+  <!-- 2-5 打卡→评价转化 -->
+  <div class="slide">
+    <div class="section-header tab2-header"><div class="num">2-5</div><div><h2>打卡 → 评价转化全链路</h2><div class="en">CHECK-IN TO REVIEW FUNNEL</div></div></div>
+    <div class="slide-body">
+      <div class="flow-steps" style="margin-bottom:20px;">
+        <div class="flow-step"><div class="step-num">1</div><h4>引导打卡</h4><p>桌卡+话术<br>自然触达</p></div>
+        <div class="flow-step"><div class="step-num">2</div><h4>打卡激励</h4><p>免费菜赠送<br>收藏顺手完成</p></div>
+        <div class="flow-step"><div class="step-num">3</div><h4>惊喜体验</h4><p>LV等级差异化<br>体验>期待</p></div>
+        <div class="flow-step"><div class="step-num">4</div><h4>自然评价</h4><p>高满意度用户<br>自发写评价</p></div>
+      </div>
+      <div class="tip-banner success"><span class="icon">🔑</span><span><b>核心逻辑：</b>打卡是到店仪式感 → 免费菜是品牌感谢 → 收藏是顺手的事 → 评价是体验溢出后的自然行为。全程不要求、不交换。</span></div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 全时段指南</span><span>2-5</span></div>
+  </div>
+
+  <!-- ====== 2-6 免费菜+收藏打卡组合拳（重写） ====== -->
+  <div class="slide">
+    <div class="section-header tab2-header">
+      <div class="num">2-6</div><div><h2>收藏打卡组合拳 —— 分LV等级免费菜</h2><div class="en">COLLECT + CHECK-IN COMBO</div></div>
+    </div>
+    <div class="slide-body">
+
+      <div class="highlight-box">
+        <h3>底层逻辑：没有人会为一道菜来餐厅，但降低门槛后就有人来</h3>
+        <p style="font-size:14px; line-height:2;">
+          免费菜的核心理念不是"用一道菜勾引顾客专门跑来"——免费菜的<b>核销率通常在20%-30%</b>，单靠一道菜无法驱动到店决策。<br><br>
+          真正的价值在于：当用户已经在附近、已经在犹豫去哪家时，一个<b>无门槛、可打包、解决刚需</b>的免费菜，就是临门一脚。<br><br>
+          <b>关键设计原则：</b><br>
+          ① 免费菜是<b>固定福利</b>，按大众点评LV等级分档，同一用户不可叠加、不可重复领取。<br>
+          ② 打卡是领取前提（免费菜本来就要打卡），收藏是<b>顺手行为</b>——"您扫码打卡领免费菜，顺便点个收藏吧"。<br>
+          ③ 分等级惊喜：V1-V5送饮品，V6-V8送果盘，让高等级用户感知到被特殊对待。
+        </p>
+      </div>
+
+      <!-- LV双阶梯 -->
+      <h3 style="font-size:15px; margin:28px 0 16px;">LV 双阶固定福利</h3>
+      <div class="tier-cards">
+        <div class="tier-card tier-lo">
+          <div class="tier-icon">🥤</div>
+          <div class="tier-name">基础福利</div>
+          <div class="tier-lv">V1 - V5</div>
+          <hr style="border:none; border-top:1px dashed rgba(0,0,0,0.1); margin:10px 0;">
+          <div class="tier-reward" style="font-size:15px;">赠饮一杯</div>
+          <div class="tier-note">收藏+打卡 即可领取<br>成本2-5元 · 感知价值15-25元</div>
+        </div>
+        <div class="tier-card tier-hi">
+          <div class="tier-icon">🍉</div>
+          <div class="tier-name">尊享福利</div>
+          <div class="tier-lv">V6 - V8</div>
+          <hr style="border:none; border-top:1px dashed rgba(255,255,255,0.15); margin:10px 0;">
+          <div class="tier-reward" style="font-size:15px;">精致果盘一份</div>
+          <div class="tier-note">收藏+打卡 即可领取<br>成本5-8元 · 感知价值30-50元</div>
+        </div>
+      </div>
+
+      <table style="margin-top:16px;">
+        <thead><tr><th>要素</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><strong>触发条件</strong></td><td>到店消费 + 大众点评收藏门店 + 打卡</td></tr>
+          <tr><td><strong>福利性质</strong></td><td>固定福利，按LV等级自动对号，不与打卡次数叠加</td></tr>
+          <tr><td><strong>核销率参考</strong></td><td>免费菜品核销率通常 20%-30%，不是每个人都领</td></tr>
+          <tr><td><strong>成本控制</strong></td><td>假设月客流1000人，核销率25%即250人领取。V1-V5≈200人×3元 + V6-V8≈50人×7元 = 约950元/月</td></tr>
+          <tr><td><strong>核心价值</strong></td><td>不在于"用菜拉新客"，而在于：降低到店决策门槛 + 创造惊喜 + 顺手完成收藏打卡双指标</td></tr>
+        </tbody>
+      </table>
+
+      <div class="tip-banner info" style="margin-top:16px;">
+        <span class="icon">📌</span>
+        <span><b>收藏是顺手的事：</b>打卡本来就要打开点评页面，多说一句"顺便点个收藏吧"几乎没有行为成本。收藏量直接影响热门榜排名，但经常被忽略——这是最低成本的热门榜提升手段。</span>
+      </div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 全时段指南</span><span>2-6</span></div>
+  </div>
+
+  <!-- ====== 2-7 文武赋案例 + 餐中SOP ====== -->
+  <div class="slide">
+    <div class="section-header tab2-header">
+      <div class="num">2-7</div><div><h2>实战案例：文武赋 · 川菜 &amp; 餐中SOP</h2><div class="en">CASE STUDY + SOP</div></div>
+    </div>
+    <div class="slide-body">
+
+      <!-- 案例卡片 -->
+      <div class="case-card">
+        <div class="case-tag">实战案例</div>
+        <h3>文武赋 · N+音乐小馆（川菜）</h3>
+        <div class="case-meta">📍 成都交子大道 · 金融城CBD核心区 | 🏢 周边场景：写字楼密集、白领午餐刚需</div>
+        <div class="case-logic">
+          <b>场景洞察：</b>交子大道属于成都金融城CBD，工作日中午有大量白领午餐需求。但这些人不会为了一道免费菜专门选择某家餐厅——他们选餐厅看的是"速度快、能吃饱、不贵"。<br><br>
+          <b>免费菜设计：</b>一份<b>可打包的外婆菜盖饭 + 泡菜（取名"口口香米饭"）</b>，无门槛领取。这不是一道"吸引人专程来吃"的菜，而是一道"既然来了、顺便领一份、把午餐解决了"的菜。<br><br>
+          <b>组合动作：</b>收藏门店 + 打卡 → 领取免费菜。在此基础上叠加LV分等级惊喜：
+        </div>
+        <div style="display:flex; gap:16px; margin-top:14px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:180px; background:#faf6ed; border-radius:8px; padding:16px; text-align:center;">
+            <div style="font-size:13px; color:var(--text-light); margin-bottom:4px;">V1 - V5</div>
+            <div style="font-size:20px;">🥤</div>
+            <div style="font-weight:700;">附赠饮品</div>
+            <div style="font-size:11px; color:#999;">基础福利 · 固定不变</div>
+          </div>
+          <div style="flex:1; min-width:180px; background:var(--primary); border-radius:8px; padding:16px; text-align:center; color:#fff;">
+            <div style="font-size:13px; opacity:0.6; margin-bottom:4px;">V6 - V8</div>
+            <div style="font-size:20px;">🍉</div>
+            <div style="font-weight:700;">升级果盘</div>
+            <div style="font-size:11px; opacity:0.6;">尊享福利 · 固定不变</div>
+          </div>
+        </div>
+        <div class="case-result">
+          <b>效果：</b>一道成本不到5元的盖饭，让本来只是随便吃个午餐的白领体验了"收藏+打卡送盖饭+还送饮品/果盘"的三重惊喜。体验感远超期待值 → 自然好评率显著提升 → 打卡和收藏数据同时增长 → 热门榜排名受益。
+        </div>
+      </div>
+
+      <!-- 餐中SOP话术 -->
+      <h3 style="font-size:15px; margin:28px 0 16px;">桌访话术标准模板</h3>
+      <div class="script-box">
+        <div style="margin-bottom:6px; font-weight:600;">收藏打卡 + 免费菜引导话术</div>
+
+        <div style="margin-top:12px;"><span class="role">场景：所有到店消费用户</span></div>
+        <div class="line">"您好~ 我们店有个小福利：大众点评上<b>收藏一下我们门店，顺便打个卡</b>，送您一份招牌饮品/果盘。扫这个码就行，很快的~"</div>
+
+        <div style="margin-top:12px;"><span class="role">如果用户问"收藏是什么"：</span></div>
+        <div class="line">"就是点一下关注我们，以后想找我们就方便了~ 顺手的事，不占用您时间。"</div>
+
+        <div style="margin-top:12px;"><span class="role">如果是高LV用户被系统识别：</span></div>
+        <div class="line">"哦您是老点评用户了！今天给您升级一份果盘，感谢您一直以来的支持~"</div>
+      </div>
+
+      <div class="danger-box" style="margin-top:16px;">
+        <h3>⚠ 红线</h3>
+        <ul style="list-style:none;padding:0;font-size:13px;">
+          <li style="padding:3px 0;">✕ 绝对不提"帮我们写个好评"——违者一票否决</li>
+          <li style="padding:3px 0;">✕ 不区分"第几次来"，LV等级对号入座，福利固定</li>
+          <li style="padding:3px 0;">✕ 不要在WiFi下引导操作（避免IP关联）</li>
+          <li style="padding:3px 0;">✕ 不要指导用户拍什么、写什么</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 全时段指南</span><span>2-7</span></div>
+  </div>
+
+  <!-- 2-8 数据追踪 -->
+  <div class="slide">
+    <div class="section-header tab2-header"><div class="num">2-8</div><div><h2>数据追踪 &amp; 效果评估</h2><div class="en">DATA &amp; ROI</div></div></div>
+    <div class="slide-body">
+      <table>
+        <thead><tr><th>指标类别</th><th>核心指标</th><th>目标参考值</th><th>追踪频率</th></tr></thead>
+        <tbody>
+          <tr><td>打卡数据</td><td>日均打卡数、打卡/到店比</td><td>打卡/到店 ≥ 15%</td><td>每日</td></tr>
+          <tr><td>收藏数据</td><td>日均新增收藏、总收藏量</td><td>收藏/到店 ≥ 20%</td><td>每日</td></tr>
+          <tr><td>评价数据</td><td>新增评价数、优质评价比</td><td>优质评价 ≥ 40%</td><td>每周</td></tr>
+          <tr><td>免费菜数据</td><td>领取量、核销率、分LV领取分布</td><td>核销率 20-30%</td><td>每周</td></tr>
+          <tr><td>成本管控</td><td>免费菜月总成本、单客成本</td><td>单客成本 ≤ 5元</td><td>每月</td></tr>
+          <tr><td>平台表现</td><td>星级、榜单排名、页面浏览</td><td>星级稳定或提升</td><td>每周</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight-box" style="margin-top:20px;"><h3>ROI 简易计算</h3><p style="font-size:13px; line-height:2;"><b>投入：</b>免费菜食材成本（月均约1000元）+ 物料 — <b>产出：</b>收藏增长（热门榜加权）+ 打卡增长（热门榜加权）+ 自然好评增长 — <b>参考基准：</b>ROI ≥ 1:5 为健康水平。</p></div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 全时段指南</span><span>2-8</span></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TAB 3: 评价体系 -->
+<!-- ============================================================ -->
+<div id="tab3" class="tab-content">
+
+  <div class="slide">
+    <div class="section-header"><div class="num">3-1</div><div><h2>评价体系 —— 核心机制</h2><div class="en">REVIEW SYSTEM OVERVIEW</div></div></div>
+    <div class="slide-body">
+      <div class="info-grid">
+        <div class="info-card"><h4>初心计划</h4><p>大众点评推出的反评价内卷机制。通过24小时审核、算法异常识别、评价健康度评分，遏制评价造假。</p></div>
+        <div class="info-card"><h4>评价健康度</h4><p>平台对每店评价真实性的量化评分。考量来源多样性、内容差异性、时间分布合理性。</p></div>
+        <div class="info-card"><h4>评价折叠机制</h4><p>异常评价被系统折叠：短时集中、设备关联、内容相似、用户诚信分低等都会触发。</p></div>
+        <div class="info-card"><h4>24h审核机制</h4><p>所有评价提交后进入系统审核，非即时生效。算法对内容、图片、行为做多维度交叉验证。</p></div>
+      </div>
+      <!-- 初心计划插图 -->
+      <div style="margin-top:28px;">
+        <h3 style="font-size:15px; margin-bottom:12px;">初心计划 —— 反评价内卷金字塔</h3>
+        <div style="text-align:center;">
+          <img src="series_course_assets/chuxin.png" alt="初心计划" style="max-width:100%; border-radius:8px; border:1px solid var(--border); cursor:pointer;" onclick="openLightbox(this.src)" loading="lazy">
+          <div class="img-caption" style="margin-top:8px;">高强度要好评（刷单、利益交换）会触发平台降权；低强度引导真实评价才是健康增长路径</div>
+        </div>
+      </div>
+
+      <!-- 初心计划后台示例 -->
+      <div style="margin-top:28px;">
+        <h3 style="font-size:15px; margin-bottom:12px;">初心计划 —— 商家后台实际界面</h3>
+        <div style="text-align:center;">
+          <img src="series_course_assets/chuxin_backend.png" alt="初心计划后台示例" style="max-width:100%; border-radius:8px; border:1px solid var(--border); cursor:pointer;" onclick="openLightbox(this.src)" loading="lazy">
+          <div class="img-caption" style="margin-top:8px;">平台对商家端的评价引导风险监测：识别到店索评行为后标红预警，高风险店铺被限制评价展示</div>
+        </div>
+      </div>
+
+      <!-- 星级常见问题Q&A 图片 -->
+      <div style="margin-top:28px;">
+        <h3 style="font-size:15px; margin-bottom:12px;">星级常见问题 Q&amp;A —— 平台规则截图</h3>
+        <div style="text-align:center;">
+          <img src="series_course_assets/qa_star.png" alt="星级常见问题Q&A" style="max-width:100%; border-radius:8px; border:1px solid var(--border); cursor:pointer;" onclick="openLightbox(this.src)" loading="lazy">
+          <div class="img-caption" style="margin-top:8px;">精选评价展示规则 &amp; 星级波动原因：平台仅展示"对用户有帮助"的精选评价，星级是180天综合计算不是简单平均</div>
+        </div>
+      </div>
+
+      <div class="highlight-box"><h3>核心认知</h3><p>评价内卷时代已经过去。把钱投到<b>真实客流、服务体验、打卡引导</b>上，让真正到店消费的顾客自发评价。简单说：<b>真实 > 完美</b>。</p></div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 评价体系</span><span>3-1</span></div>
+  </div>
+
+  <div class="slide">
+    <div class="section-header"><div class="num">3-2</div><div><h2>低质量评价识别 —— 四大类型</h2><div class="en">LOW-QUALITY REVIEW TYPES</div></div></div>
+    <div class="slide-body">
+      <p style="font-size:14px; color:var(--text-light); margin-bottom:20px;">以下四种低质量评价类型是平台算法重点识别和降权的对象。</p>
+      <div class="info-grid">
+        <div class="info-card" style="border-left-color:var(--danger);"><h4 style="color:var(--danger);">类型一：图片角度雷同</h4><p>多张图片拍摄角度高度相似，常见于服务员引导拍照。规避：不统一要求顾客拍指定角度，鼓励自然随拍。</p></div>
+        <div class="info-card" style="border-left-color:var(--danger);"><h4 style="color:var(--danger);">类型二：图片分类单一</h4><p>全是环境照，没菜品没互动。规避：菜品本身就是最佳拍摄素材。</p></div>
+        <div class="info-card" style="border-left-color:var(--danger);"><h4 style="color:var(--danger);">类型三：内容无意义凑字</h4><p>"好吃好吃好吃"等重复凑字数。规避：不做任何字数要求。</p></div>
+        <div class="info-card" style="border-left-color:var(--danger);"><h4 style="color:var(--danger);">类型四：图片随拍质量低</h4><p>模糊、光线差、无构图。规避：好的灯光+摆盘=好素材。</p></div>
+      </div>
+
+      <div style="margin-top:28px;"><h3 style="font-size:16px; margin-bottom:12px;">差评维度场景参考（平台实际截图）</h3>
+        <div class="img-grid">
+          <div><div class="bad-review-card"><div class="bad-label">评分维度展示</div><div class="bad-body"><img src="series_course_assets/page15_img1.jpeg" alt="评分详情" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">用户评价中的细分评分维度</div></div></div>
+          <div><div class="bad-review-card"><div class="bad-label">评价内容示例</div><div class="bad-body"><img src="series_course_assets/page16_img1.jpeg" alt="评价内容" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">含图文的真实评价展示</div></div></div>
+          <div><div class="bad-review-card"><div class="bad-label">评价详情页</div><div class="bad-body"><img src="series_course_assets/page17_img1.jpeg" alt="评价详情" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">评价详情中的用户客单价展示</div></div></div>
+          <div><div class="bad-review-card"><div class="bad-label">评价关键词</div><div class="bad-body"><img src="series_course_assets/page18_img1.jpeg" alt="评价关键词" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">平台自动提取的评价高频词</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 评价体系</span><span>3-2</span></div>
+  </div>
+
+  <div class="slide">
+    <div class="section-header"><div class="num">3-3</div><div><h2>评价健康度 vs 平台内部质量关联度</h2><div class="en">REVIEW HEALTH SCORE</div></div></div>
+    <div class="slide-body">
+      <div class="compare-grid">
+        <div class="compare-card bad"><h4>评价不健康的表现</h4><ul><li>评价集中在某几天爆发</li><li>多数评价来自同一WiFi/IP</li><li>内容雷同、图片角度类似</li><li>评价者LV等级普遍偏低</li><li>好评率异常偏高（100%）</li></ul></div>
+        <div class="compare-card good"><h4>评价健康的表现</h4><ul><li>评价时间均匀分布</li><li>评价者来源多样化</li><li>内容有个性、有细节</li><li>各LV等级分布合理</li><li>有好评也有中肯建议</li></ul></div>
+      </div>
+      <div style="margin-top:24px; text-align:center;">
+        <img src="series_course_assets/page19_img1.jpeg" alt="评价分层结果" style="max-width:100%; border-radius:8px; border:1px solid var(--border); cursor:pointer;" onclick="openLightbox(this.src)" loading="lazy">
+        <div class="img-caption" style="margin-top:8px;">大众点评将评价分为：低质量 / 中低质量 / 中质量 / 中高质量 / 高质量 五个层级，只有中质量以上才计入有效评价权重。</div>
+      </div>
+      <div class="highlight-box" style="margin-top:20px;"><h3>健康度 = 平台信任度的量化指标</h3><p>一条4星但写了200字走心评价的用户，比5条5星"好吃！"的评价有价值得多。</p></div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 评价体系</span><span>3-3</span></div>
+  </div>
+
+  <div class="slide">
+    <div class="section-header"><div class="num">3-4</div><div><h2>Bad 评价示例 &amp; 差评应对</h2><div class="en">NEGATIVE REVIEW MANAGEMENT</div></div></div>
+    <div class="slide-body">
+      <div class="danger-box">
+        <h3>Bad评价常见类型及应对</h3>
+        <table>
+          <thead><tr><th>差评类型</th><th>错误应对</th><th>正确应对</th></tr></thead>
+          <tbody>
+            <tr><td>服务态度差</td><td>"我们服务一直很好"</td><td>承认问题+具体改进措施+邀请再次体验</td></tr>
+            <tr><td>菜品不满意</td><td>"每个人口味不同"</td><td>感谢反馈+说明菜品设计+邀请尝试其他</td></tr>
+            <tr><td>等位时间长</td><td>"你可以提前预约啊"</td><td>道歉+解释高峰+建议错峰时段</td></tr>
+            <tr><td>价格偏贵</td><td>"我们用的都是好食材"</td><td>说明成本+推荐合适套餐</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:28px;"><h3 style="font-size:16px; margin-bottom:12px;">差评场景参考示例</h3>
+        <div class="img-grid">
+          <div><div class="bad-review-card"><div class="bad-label">差评举例 ①</div><div class="bad-body"><img src="series_course_assets/page20_img2.jpeg" alt="差评示例" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">客观但偏负面的用户反馈</div></div></div>
+          <div><div class="bad-review-card"><div class="bad-label">差评举例 ②</div><div class="bad-body"><img src="series_course_assets/page20_img1.jpeg" alt="差评示例" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">带具体问题的差评内容</div></div></div>
+          <div><div class="bad-review-card"><div class="bad-label">差评举例 ③</div><div class="bad-body"><img src="series_course_assets/page20_img3.jpeg" alt="差评示例" loading="lazy" onclick="openLightbox(this.src)"></div><div class="img-caption">涉及多维度不满的差评</div></div></div>
+        </div>
+      </div>
+      <div class="tip-banner info" style="margin-top:20px;"><span class="icon">💡</span><span><b>差评回复黄金法则：</b>24小时内回复 → 先共情后解释 → 不推卸不狡辩 → 提出具体方案。一条好的差评回复比好评更让潜在顾客信任。</span></div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 评价体系</span><span>3-4</span></div>
+  </div>
+
+  <div class="slide">
+    <div class="section-header"><div class="num">3-5</div><div><h2>评价体系 —— 核心总结</h2><div class="en">KEY TAKEAWAYS</div></div></div>
+    <div class="slide-body">
+      <div class="info-grid">
+        <div class="info-card"><h4>真实 > 完美</h4><p>平台信任真实有温度的评价，而非完美无缺的五星好评。中肯建议反而增加可信度。</p></div>
+        <div class="info-card"><h4>健康度 > 数量</h4><p>评价来源多样化、时间分布均匀、内容多样性，比单纯堆评价数量重要得多。</p></div>
+        <div class="info-card"><h4>体验驱动 > 利益交换</h4><p>不要用"写好评送菜"，通过惊喜体验让用户自发分享。</p></div>
+        <div class="info-card"><h4>差评回复 = 加分项</h4><p>真诚、及时的差评回复展现商家态度和解决问题的能力。</p></div>
+      </div>
+      <div class="highlight-box" style="text-align:center; margin-top:24px;"><h3 style="font-size:18px;">评价体系三句核心</h3><p style="font-size:15px; line-height:2;">① <b>让顾客愿意来 → 来的人愿意打卡 → 打卡的人愿意写评价</b><br>② <b>不是"我要你写"，而是"你想写"</b><br>③ <b>真实体验是最好的运营，真诚服务是最好的营销</b></p></div>
+    </div>
+    <div class="slide-footer"><span>四川丰火传媒 · 评价体系</span><span>3-5</span></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()"><span class="close">&times;</span><img id="lightbox-img" src="" alt="放大预览"></div>
+
+<!-- END COVER -->
+<div style="max-width:960px; margin:40px auto; text-align:center;">
+  <div class="series-cover" style="min-height:280px;"><div class="badge">THANK YOU</div><h1 style="font-size:26px;">大众点评运营系列课</h1><div class="subtitle" style="font-size:14px;">从打基础到长效运营的完整方法论</div><div class="company" style="margin-top:20px;">四川丰火传媒有限公司</div></div>
+</div>
+
+<script>
+function switchTab(tabId, btn){
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  document.querySelectorAll('.tab-nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function openLightbox(src){document.getElementById('lightbox').classList.add('active');document.getElementById('lightbox-img').src=src;}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('active');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox();});
+</script>
+
+</body>
+</html>
